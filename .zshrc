@@ -121,7 +121,6 @@ if [[ "$TERM" == "dumb" ]]; then
   export UV_NO_PROGRESS=true
 fi
 
-alias claude="/Users/jeroen/.claude/local/claude"
 
 cdx() {
     if [[ "$1" == "update" ]]; then
