@@ -66,6 +66,22 @@ put the following in =~/Library/KeyBindings/DefaultKeyBinding.dict=
 
 there is a specific =macos_setup.org= in this dotfiles' .emacs.d.
 
+* claude code + agent skills
+
+global =CLAUDE.md=, =settings.json= and custom agents/commands live in [[./claude]];
+skills live in [[./agents/skills]] (this is =~/.agents=, shared with other agent tools
+and the =skills= cli). claude code only reads =~/.claude/skills=, so each skill also
+gets a symlink there. link everything with:
+
+#+BEGIN_SRC sh
+./claude_setup.sh
+#+END_SRC
+
+re-run it after adding a skill to =agents/skills/=. it's safe to re-run; an existing
+real file is moved to =<name>.backup=. not synced: =~/.claude/projects= (memory,
+transcripts), history, plugins (reinstalled from =enabledPlugins=), =~/.claude.json=
+(login, mcp servers: add those per machine with =claude mcp add -s user=).
+
 * brew packages
 
 #+BEGIN_SRC sh
