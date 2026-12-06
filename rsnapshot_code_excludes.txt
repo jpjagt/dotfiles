@@ -1,0 +1,32 @@
+# rsync exclude patterns for backing up / archiving ~/code (source only).
+# Used by rsnapshot.conf (exclude_file=...) and by the archive commands.
+node_modules/
+bower_components/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.ipynb_checkpoints/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.parcel-cache/
+.cache/
+.vite/
+dist/
+build/
+target/
+vendor/bundle/
+.bundle/
+.gradle/
+Pods/
+DerivedData/
+.pio/
+.emacs.d/straight/
+eln-cache/
+.DS_Store
