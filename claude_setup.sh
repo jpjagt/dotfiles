@@ -2,7 +2,7 @@
 # Links Claude Code / agent config from this repo into $HOME. Safe to re-run.
 #
 #   agents/            -> ~/.agents        shared skills (read by the `skills` CLI, codex, cursor, ...)
-#   claude/CLAUDE.md   -> ~/.claude/CLAUDE.md
+#   claude/CLAUDE.md   -> ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md, ~/.config/opencode/AGENTS.md
 #   claude/settings.json, claude/agents, claude/commands -> ~/.claude/...
 #   each agents/skills/<name> -> ~/.claude/skills/<name>   (Claude Code only reads ~/.claude/skills)
 #
@@ -29,6 +29,9 @@ link "$DOTFILES/agents" "$HOME/.agents"
 for name in CLAUDE.md settings.json agents commands; do
   link "$DOTFILES/claude/$name" "$HOME/.claude/$name"
 done
+# the same global instructions for other agents (they read AGENTS.md)
+link "$DOTFILES/claude/CLAUDE.md" "$HOME/.codex/AGENTS.md"
+link "$DOTFILES/claude/CLAUDE.md" "$HOME/.config/opencode/AGENTS.md"
 for skill in "$DOTFILES"/agents/skills/*(/); do
   link "$HOME/.agents/skills/${skill:t}" "$HOME/.claude/skills/${skill:t}"
 done
