@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Links Claude Code / agent config from this repo into $HOME. Safe to re-run.
+# Links coding agent config (Claude Code, Codex, opencode, shared skills) from this repo into $HOME.
+# Safe to re-run.
 #
 #   agents/            -> ~/.agents        shared skills (read by the `skills` CLI, codex, cursor, ...)
 #   claude/CLAUDE.md   -> ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md, ~/.config/opencode/AGENTS.md
