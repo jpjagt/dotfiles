@@ -24,9 +24,11 @@ placeholders, hints, empty states, errors, toasts, tooltips, alt text, page titl
    wait for the owner's answer.
 2. Propose as few strings as possible. Often the best copy is none: a clear control needs no
    hint beside it.
-3. If structural work continues before approval, keep existing strings or put an obvious
+3. Before listing them, use the `plain-prose` skill and run every string through its checks.
+   The owner judges wording, not rule violations.
+4. If structural work continues before approval, keep existing strings or put an obvious
    `TODO(copy)` marker. Never invent copy that could ship unreviewed.
-4. No approval needed for: text the owner wrote out verbatim, and strings left unchanged.
+5. No approval needed for: text the owner wrote out verbatim, and strings left unchanged.
 
 ## Rules
 
