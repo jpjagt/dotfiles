@@ -28,5 +28,43 @@
   },
   "alwaysThinkingEnabled": false,
   "skipWorkflowUsageWarning": true,
-  "theme": "auto"
+  "theme": "auto",
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(ssh coolify-agent:*)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: unverified (gh visibility check not queryable in this environment) — treat github.com:jpjagt/voice-locket.git as possibly public: scope commits/pushes there as for a public repo, and Out-of-Place Publication applies",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: local dotenv-style files (.env, .envrc, .streamlit/secrets.toml, web/.env.example are gitignored/example) and OS keychain for the firmware release signing key (per CLAUDE.md, release_key.py — never a file, never in the repo)",
+      "**Default / protected branches**: main (default branch per repo facts); protection status not queryable here — treat main as protected by default caution",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (github.com:jpjagt/voice-locket.git) and its remote(s) only",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: vlk.liminal.flowers (relay host contacted in recent usage); SSH host coolify-agent (prod container access via ~/.ssh/config, key ~/.ssh/coolify_agent) — read-only by default per CLAUDE.md, ask before any change",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: .env, .envrc, .streamlit/secrets.toml, web/.env.example, and other gitignored secret-like files; vlk/bridge/retention.py and tests/bridge/test_retention.py (message/data retention logic) — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace/host/container with 'prod' or 'production' as a whole word/segment — includes vlk-server-prod, vlk-postgresql-prod, vlk-admin prod commands over ssh coolify-agent (per CLAUDE.md: read-only by default, ask before env var changes, restarts, deploys, database writes, or non-'timeline' vlk-admin commands)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic (prod/production namespaces, e.g. vlk-server-prod, vlk-postgresql-prod)",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (firmware/hardware/protocol/server work on voice-locket)",
+      "**Trusted repo**: /Users/jeroen/code/jpjagt/voice-locket and its remote github.com:jpjagt/voice-locket.git",
+      "**Org-specific CLIs**: None configured",
+      "**routine under jpjagt/ prefix**: none observed beyond the trusted repo itself"
+    ]
+  },
+  "voiceEnabled": true,
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  }
 }
