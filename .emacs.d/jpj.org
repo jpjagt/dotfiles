@@ -1693,20 +1693,20 @@ make sure tramp works on windows:
 ** tramp-virtualenv
 
 #+BEGIN_SRC emacs-lisp
-(load-file "~/code/matthewlmcclure/tramp-virtualenv/tramp-virtualenv.el")
+;; (load-file "~/code/matthewlmcclure/tramp-virtualenv/tramp-virtualenv.el")
 #+END_SRC
 
 #+RESULTS:
 : t
 
 #+BEGIN_SRC emacs-lisp
-(use-package tramp-virtualenv
-  :straight (:host github :repo "paulodder/tramp-virtualenv" :branch "master")
-  :config
-  (setq tramp-virtualenv-venvs-dir "~/.virtualenvs")
-  )
+  ;; (use-package tramp-virtualenv
+  ;;   :straight (:host github :repo "paulodder/tramp-virtualenv" :branch "master")
+  ;;   :config
+  ;;   (setq tramp-virtualenv-venvs-dir "~/.virtualenvs")
+  ;;   )
 
-(load-file "~/.emacs.d/straight/repos/tramp-virtualenv/tramp-virtualenv.el")
+  ;; (load-file "~/.emacs.d/straight/repos/tramp-virtualenv/tramp-virtualenv.el")
 
 #+END_SRC
 

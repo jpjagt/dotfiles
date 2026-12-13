@@ -42,8 +42,8 @@ export NVM_DIR="$HOME/.nvm"
 export LDFLAGS="-L/usr/local/opt/readline/lib"
 export CPPFLAGS="-I/usr/local/opt/readline/include"
 
-# fix openssl
-export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@1.1)"
+# fix openssl (only relevant when building rubies with rbenv)
+command -v rbenv > /dev/null && export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl@3)"
 
 # for rake tasks like rake tweet:send[username] to not fail
 unsetopt nomatch
@@ -52,7 +52,8 @@ export BUNDLER_EDITOR="'/Applications/Sublime Text.app/Contents/SharedSupport/bi
 
 # use venv and wrapper shell tools
 export WORKON_HOME=$HOME/.virtualenvs
-export VIRTUALENVWRAPPER_PYTHON=$HOME/.local/pipx/venvs/virtualenvwrapper/bin/python3.14
+# version-agnostic symlink, so python upgrades don't break this
+export VIRTUALENVWRAPPER_PYTHON=$HOME/.local/pipx/venvs/virtualenvwrapper/bin/python
 # Path shown from pipx list
 source $HOME/.local/pipx/venvs/virtualenvwrapper/bin/virtualenvwrapper.sh
 
@@ -65,13 +66,13 @@ complete -o nospace -C /usr/local/bin/terraform terraform
 
 # jenv - java version manager
 export PATH="$HOME/.jenv/bin:$PATH"
-eval "$(jenv init -)"
+command -v jenv > /dev/null && eval "$(jenv init -)"
 
 # make gpg-agent work with emacs
 GPG_TTY=$(tty)
 export GPG_TTY
 
-if ! pgrep -u "$USER" gpg-agent > /dev/null 2>&1; then
+if command -v gpg-agent > /dev/null && ! pgrep -u "$USER" gpg-agent > /dev/null 2>&1; then
     eval $(gpg-agent --daemon)
 fi
 
@@ -84,7 +85,7 @@ fi
 #     eval $(gpg-agent --daemon)
 # fi
 
-eval "$(zoxide init zsh)"
+command -v zoxide > /dev/null && eval "$(zoxide init zsh)"
 
 # EMACS
 
