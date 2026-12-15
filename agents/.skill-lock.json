@@ -9,6 +9,15 @@
       "skillFolderHash": "0e6f8d7223a0abe73f81e890b3ec76257029a834",
       "installedAt": "2026-06-04T20:31:19.032Z",
       "updatedAt": "2026-06-04T20:31:19.032Z"
+    },
+    "make-interfaces-feel-better": {
+      "source": "jakubkrehel/make-interfaces-feel-better",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jakubkrehel/make-interfaces-feel-better.git",
+      "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
+      "skillFolderHash": "320672d06e899682d8923286d864efe3719d9c77",
+      "installedAt": "2026-06-23T22:35:36.008Z",
+      "updatedAt": "2026-06-23T22:35:36.008Z"
     }
   },
   "dismissed": {
