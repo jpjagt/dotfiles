@@ -138,3 +138,6 @@ cdx() {
 
 # opencode
 export PATH=/Users/jeroen/.opencode/bin:$PATH
+
+# Homebrew daemons (mosquitto)
+export PATH="/opt/homebrew/sbin:$PATH"
