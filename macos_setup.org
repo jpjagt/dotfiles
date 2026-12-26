@@ -78,7 +78,8 @@ gets a symlink there. link everything with:
 ./coding_agents_setup.sh
 #+END_SRC
 
-re-run it after adding a skill to =agents/skills/=. it's safe to re-run; an existing
+it also installs =uv= and =opencode= if they're missing or don't run, and installs or updates
+=browser-use= (with its own chromium). re-run it to update that, and after adding a skill to =agents/skills/=. it's safe to re-run; an existing
 real file is moved to =<name>.backup=. not synced: =~/.claude/projects= (memory,
 transcripts), history, plugins (reinstalled from =enabledPlugins=), =~/.claude.json=
 (login, mcp servers: add those per machine with =claude mcp add -s user=).
@@ -111,6 +112,7 @@ brew install zoxide # smarter cd (z), init'd in .zshrc
 brew install gnupg # gpg-agent, used in .zshrc + emacs
 brew install gnu-sed # .zshrc aliases sed to gsed
 brew install python pipx # see python setup below
+brew install --cask hiddenbar # hide items in taskbar
 #+END_SRC
 
 * itsycal (menu bar calendar)
